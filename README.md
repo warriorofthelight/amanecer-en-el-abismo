@@ -57,9 +57,10 @@ Los 167 comentarios de la web de Squarespace (59 relatos, 4 de ellos respuestas)
 - Fuente: `src/tools/comments.json`, extraído de la exportación WordPress de Squarespace. Solo contiene nombre, fecha, texto y la respuesta a la que pertenece. **Nunca emails ni IPs.** La exportación original no está en el repositorio porque contiene datos personales.
 - Para retirar o corregir un comentario (la política de privacidad ofrece esa opción), edita `comments.json` y regenera la web.
 
-### 6. Menú: podcast
+### 6. Menú
 
-En el menú, "Podcast" agrupa enlaces externos a Spotify y a iVoox (constantes `SPOTIFY` e `IVOOX_SHOW` en `build-static.py`). Son enlaces normales: no cargan nada de terceros.
+- "Los relatos" se abre en un contenedor gris oscuro con esquinas redondeadas. Su lista tiene scroll propio y botones por año (2018–2021) para saltar dentro de ella. La altura se ajusta a la pantalla (`fitSub` en `SCRIPT`) para que Bio, La sentencia, Contacto y el pie del menú sigan visibles.
+- Pie del menú: iconos de Spotify e iVoox en el rojo de la web, que enlazan al podcast (constantes `SPOTIFY` e `IVOOX_SHOW`), y "Aviso legal" en letra pequeña gris. Los iconos son SVG en línea (`ICON_SPOTIFY`, `ICON_IVOOX`) y no cargan nada de terceros. El color rojo del icono de Spotify no sigue sus normas de marca: fue una decisión del cliente.
 
 ### 7. Aviso legal y privacidad
 
