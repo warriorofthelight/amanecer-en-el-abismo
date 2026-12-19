@@ -59,7 +59,7 @@ Los 167 comentarios de la web de Squarespace (59 relatos, 4 de ellos respuestas)
 
 ### 6. Menú
 
-- "Los relatos" se abre en un contenedor gris oscuro con esquinas redondeadas. Su lista tiene scroll propio y botones por año (2018–2021) para saltar dentro de ella. La altura se ajusta a la pantalla (`fitSub` en `SCRIPT`) para que Bio, La sentencia, Contacto y el pie del menú sigan visibles.
+- "Los relatos" se abre en un contenedor gris oscuro con esquinas redondeadas. Su lista, en Inter como "Ver los 71 relatos", tiene scroll propio. La altura se ajusta a la pantalla (`fitSub` en `SCRIPT`) para que Bio, La sentencia, Contacto y el pie del menú sigan visibles.
 - Pie del menú: iconos de Spotify e iVoox en el rojo de la web, que enlazan al podcast (constantes `SPOTIFY` e `IVOOX_SHOW`), y "Aviso legal" en letra pequeña gris. Los iconos son SVG en línea (`ICON_SPOTIFY`, `ICON_IVOOX`) y no cargan nada de terceros. El color rojo del icono de Spotify no sigue sus normas de marca: fue una decisión del cliente.
 
 ### 7. Aviso legal y privacidad
