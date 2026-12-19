@@ -62,7 +62,7 @@ CSS += ('\n.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 
         'body:not([data-page=inicio]) #nav:not(.open){visibility:hidden}body:not([data-page=inicio]) .hero{padding-top:88px}'
         '.card .pic{width:100%;margin:0}'
         # previous/next chapter cards: two columns, one-line titles
-        '.pager{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}.pager .nx{grid-column:2}.pager a{padding:0;min-width:0}.pager .tx{padding:12px}'
+        '.pager{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}.pager .nx{grid-column:2}.pager a{padding:0;min-width:0}.pager .tx{padding:12px}.pager .th{display:none}'
         '.pager b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}'
         '\n@media (max-width:760px){.legal dl{grid-template-columns:1fr}.legal dd{margin-bottom:6px}}\n')
 C = json.loads((SRC / 'content.json').read_text(encoding='utf-8'))
