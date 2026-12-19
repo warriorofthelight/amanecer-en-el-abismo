@@ -39,7 +39,7 @@ img{display:block}
 
 /* band */
 .band{position:absolute;top:0;left:0;right:0;height:var(--band);background:var(--red);z-index:0}
-.band::after{content:"";position:absolute;inset:0;background:url(art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply}
+.band::after{content:"";position:absolute;inset:0;background:url(/art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply}
 
 /* nav column */
 #nav{position:fixed;top:0;left:0;width:var(--col);height:100vh;height:100dvh;overflow:hidden;z-index:20}
@@ -143,7 +143,7 @@ textarea{min-height:160px;resize:vertical}
   transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s cubic-bezier(.2,.8,.2,1)}
  #nav .cliff,#nav .menu{visibility:hidden}
  #nav.open{position:fixed;width:95vw;height:100dvh;transform:none;clip-path:inset(0);overflow-y:auto;overscroll-behavior:contain;background:var(--red)}
- #nav.open::before{content:"";position:fixed;inset:0;width:95vw;background:url(art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply;pointer-events:none}
+ #nav.open::before{content:"";position:fixed;inset:0;width:95vw;background:url(/art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply;pointer-events:none}
  #nav.open .cliff,#nav.open .menu{visibility:visible}
  #nav.open .stage{width:95vw;background:linear-gradient(transparent 1100px,#000 1100px)}
  #nav.open .cliff{width:95vw;height:1384px}

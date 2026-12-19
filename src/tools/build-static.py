@@ -31,6 +31,8 @@ PAGE_PATH = {'inicio': '/', 'relatos': '/relatos/', 'bio': '/autor/',
 
 proto = (SRC / 'index.html').read_text(encoding='utf-8')
 CSS = re.search(r'<style>(.*?)</style>', proto, re.S).group(1)
+# The prototype is a single page, so its CSS uses relative asset URLs; make them root-absolute for subpages.
+CSS = re.sub(r'url\((?![/"\'a-z]+:)["\']?(art|img|fonts)/', r'url(/\1/', CSS)
 # Fonts are self-hosted (seo/fonts/, from @fontsource, OFL) so visitors' IPs are not sent to Google.
 FONTS = Path(__file__).with_name('fonts')
 CSS = (FONTS / 'fonts.css').read_text(encoding='utf-8') + CSS
