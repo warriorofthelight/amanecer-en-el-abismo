@@ -215,7 +215,7 @@ else if(c)subl.scrollTop=c.offsetTop-subl.clientHeight/2;
 function fitSub(){const st=nav.querySelector('.stage');if(mobile()){subl.style.maxHeight='';st.style.height=nav.classList.contains('open')?Math.max(innerHeight,Math.ceil(menu.getBoundingClientRect().bottom-st.getBoundingClientRect().top)+40)+'px':'';return}st.style.height='';if(!sub.classList.contains('open'))return;subl.style.maxHeight='';const over=menu.getBoundingClientRect().bottom-nav.getBoundingClientRect().top-innerHeight+24;if(over>0)subl.style.maxHeight=Math.max(112,subl.clientHeight-over)+'px'}
 fitSub();if(c&&!mobile())subl.scrollTop=c.offsetTop-subl.clientHeight/2;addEventListener('resize',fitSub);$('relb').addEventListener('click',()=>requestAnimationFrame(fitSub));
 function fitBand(){const b=$('band'),hb=document.querySelector('.hero').getBoundingClientRect().bottom+scrollY;
- const col=document.querySelector('.col'),ov=col.firstElementChild&&col.firstElementChild.matches('.art,.grid')?32:0;
+ const col=document.querySelector('.col'),ov=col.firstElementChild&&col.firstElementChild.matches('.art,.grid')?(mobile()?32:56):0;
  b.style.height=(mobile()?(home?Math.max(494,hb+16+ov):hb+16+ov):Math.max(400,hb+ov))+'px';
  col.style.marginTop=(parseFloat(b.style.height)-hb+(ov?-ov:(mobile()?24:47)))+'px'}
 function setOpen(o,kb){if(!mobile())return;
