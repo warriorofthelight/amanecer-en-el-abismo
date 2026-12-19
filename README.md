@@ -74,5 +74,5 @@ python3 src/tools/build-static.py src/prototype site
 ```
 
 - `src/prototype/content.json`: los 71 relatos y las páginas, exportados de Squarespace. `index.html` es el prototipo de diseño, del que se toma el CSS.
-- `src/tools/`: el generador, `redirect-map.csv`, `comments.json`, las fuentes, los banners del libro y los botones del menú móvil (Figma).
+- `src/tools/`: el generador, `redirect-map.csv`, `comments.json`, las fuentes, los banners del libro y los botones del menú móvil (Figma) y la foto del libro del banner final (`libro-banner.webp`).
 - En `build-static.py` se cambian el enlace de Amazon (`AMAZON`), el email (`CONTACT_EMAIL`) y el ID de GA (`GA`, dentro de `SCRIPT`).

@@ -48,7 +48,7 @@ CSS += ('\n.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 
         '#ckb p{margin:0;max-width:640px}#ckb a{color:inherit;text-decoration:underline}#ckb .ckbtns{display:flex;gap:12px}#ckb .ckopts{display:flex;flex-direction:column;gap:8px;width:100%;max-width:640px}#ckb .ckopts[hidden]{display:none}#ckb label{display:flex;gap:10px;align-items:center;font:15px/1.4 var(--sans)}#ckb input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#000}'
         '#ckb button{min-width:120px;padding:10px 18px;font:500 15px/1 var(--sans);background:#fff;color:#000;border:2px solid #000;border-radius:0;cursor:pointer}#ckb button:hover{background:#000;color:#fff}'
         '@media (max-width:760px){#ckb{justify-content:flex-start;padding-bottom:76px}#ckb .ckbtns{width:100%}#ckb button{flex:1;min-width:0;padding:10px 6px}}'
-        '.pod iframe{display:block;width:100%;height:200px;border:0}.pod-yt iframe{height:auto;aspect-ratio:16/9}.menu .pd{display:block;font:24px/1.3 var(--serif);color:#8f8f8f;min-height:31px}.menu .pods{max-height:none;overflow:visible;margin:2px 0 4px}.menu .pods a:hover{color:#fff}.cmts{margin-top:40px;padding-top:24px;border-top:1px solid #e2e2e2;font-family:var(--sans)}.cmts h2{font:500 20px/1.3 var(--sans);margin:0 0 16px}.cmts ol{list-style:none;margin:0;padding:0}.cmt{padding:16px 0;border-bottom:1px solid #eee}.cmt:last-child{border-bottom:0}.cmt-m{margin:0 0 6px;font-size:14px}.cmt-m b{font-weight:600}.cmt-m time{color:var(--mute);margin-left:8px;font-size:13px}.cmt-t p{margin:0 0 8px;font-size:15px;line-height:1.55}.cmt-r{margin:8px 0 0 16px!important;padding-left:16px!important;border-left:2px solid #e2e2e2}.cmt-r .cmt{padding:8px 0;border:0}.cmt-x{font-size:13px;color:var(--mute);margin:16px 0 0}.cktab{width:100%;border-collapse:collapse;font:13px/1.4 var(--sans);margin:16px 0;display:block;overflow-x:auto}.cktab th,.cktab td{text-align:left;vertical-align:top;border-bottom:1px solid #e2e2e2;padding:8px 10px 8px 0}'
+        '.pod iframe{display:block;width:100%;height:200px;border:0}.pod-yt iframe{height:auto;aspect-ratio:16/9}.bookb{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:40px 0 0;padding:24px;background:#000;color:#fff;border-radius:12px}.bookb-i img{display:block;width:100%;height:auto;border-radius:6px;margin:0}.bookb-k{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 12px}.bookb blockquote{margin:0;padding:0;border:0}.bookb blockquote p{font:italic 400 26px/1.25 var(--serif);color:#fff;margin:0}.bookb-a{font:13px/1.4 var(--sans);color:#a5a5a5;margin:12px 0 20px}.bookb-b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;background:var(--red);color:#000;font:600 16px/1 var(--sans);text-decoration:none;border-radius:999px}.bookb a.bookb-b{color:#000;text-decoration:none}.bookb-b:hover{background:#fff}.menu .pd{display:block;font:24px/1.3 var(--serif);color:#8f8f8f;min-height:31px}.menu .pods{max-height:none;overflow:visible;margin:2px 0 4px}.menu .pods a:hover{color:#fff}.cmts{margin-top:40px;padding-top:24px;border-top:1px solid #e2e2e2;font-family:var(--sans)}.cmts h2{font:500 20px/1.3 var(--sans);margin:0 0 16px}.cmts ol{list-style:none;margin:0;padding:0}.cmt{padding:16px 0;border-bottom:1px solid #eee}.cmt:last-child{border-bottom:0}.cmt-m{margin:0 0 6px;font-size:14px}.cmt-m b{font-weight:600}.cmt-m time{color:var(--mute);margin-left:8px;font-size:13px}.cmt-t p{margin:0 0 8px;font-size:15px;line-height:1.55}.cmt-r{margin:8px 0 0 16px!important;padding-left:16px!important;border-left:2px solid #e2e2e2}.cmt-r .cmt{padding:8px 0;border:0}.cmt-x{font-size:13px;color:var(--mute);margin:16px 0 0}.cktab{width:100%;border-collapse:collapse;font:13px/1.4 var(--sans);margin:16px 0;display:block;overflow-x:auto}.cktab th,.cktab td{text-align:left;vertical-align:top;border-bottom:1px solid #e2e2e2;padding:8px 10px 8px 0}'
         '\n.legal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}.legal dt{font-weight:500;color:#000}.legal dd{margin:0}'
         # Mobile (Dec 17, Ricardo, v3): round MENU (red, black letters) / CERRAR (white, black letters) button, wording from Figma 26:299 / 26:303, fixed top right 20px
         # from the edges on every page; menu opens full width; subpages drop the cover card;
@@ -57,7 +57,7 @@ CSS += ('\n.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 
         '#fab{top:18px;right:18px;left:auto;width:56px;height:56px;overflow:visible;padding:0;border-radius:0;background:none;z-index:30}'
         '#fab img{display:block;width:60px;height:60px;margin:-2px;max-width:none}#fab .mc,#fab[aria-expanded=true] .mo{display:none}#fab[aria-expanded=true] .mc{display:block}'
         '#nav.open,#nav.open::before,#nav.open .stage,#nav.open .cliff{width:100vw}'
-        '.menu .pd{font-size:28px;min-height:44px;display:flex;align-items:center}.wrap{margin-left:24px;width:calc(100% - 48px)}.hero{padding-left:20px;padding-right:20px}'
+        '.bookb{grid-template-columns:1fr;gap:20px;padding:20px}.bookb-i{max-width:180px}.bookb blockquote p{font-size:23px}.bookb-b{width:100%;justify-content:center}.menu .pd{font-size:28px;min-height:44px;display:flex;align-items:center}.wrap{margin-left:24px;width:calc(100% - 48px)}.hero{padding-left:20px;padding-right:20px}'
         '.col{width:100%}.art{padding:0 20px 24px}.art .pic{width:calc(100% + 40px);margin:0 -20px 20px}.art:not(:has(.pic)){padding-top:20px}'
         'body:not([data-page=inicio]) #nav:not(.open){visibility:hidden}body:not([data-page=inicio]) .hero{padding-top:88px}'
         '.card .pic{width:100%;margin:0}'
@@ -103,6 +103,15 @@ YT = ('<div class="pod pod-yt"><a class="pod-play" href="https://www.youtube-noc
       '<p class="pod-note">El reproductor de YouTube usa cookies de terceros y solo se carga si lo pulsas o lo aceptas en el aviso de cookies. '
       '<button type="button" class="ckcfg">Configurar cookies</button> · <a href="/privacidad/#cookies">Más información</a></p></div>')
 
+
+# End-of-story book promo (Ricardo, Dec 19): the old export left a banner image + a duplicate text link on every story.
+# Both are dropped and replaced by one banner with the book photo, a quote and a "Comprar libro" button.
+OLD_BOOK_RE = re.compile(r'<figure><a href="/libro"[^>]*><img[^>]*src="/img/libro-[^"]*"[^>]*></a></figure>|<p><a href="/libro"[^>]*>[^<]*</a></p>')
+BOOK_BANNER = ('<aside class="bookb" aria-label="El libro"><a class="bookb-i" href="/libro" rel="noopener" tabindex="-1" aria-hidden="true">'
+               '<img loading="lazy" src="/img/libro-banner.webp" alt="" width="484" height="630"></a>'
+               '<div class="bookb-t"><p class="bookb-k">El libro</p><blockquote><p>«Quiero decirte desde este lugar que no hay muro tan alto '
+               'que no te deje volar y soñar.»</p></blockquote><p class="bookb-a">Amanecer en el Abismo · Isaac Vidal</p>'
+               '<a class="bookb-b" href="/libro" rel="noopener">Comprar libro <span aria-hidden="true">↗</span></a></div></aside>')
 
 def fix_links(h):
     """Turn the prototype's hash links and relative image paths into real site paths."""
@@ -312,6 +321,7 @@ if OUT.exists():
 OUT.mkdir(parents=True)
 for d in ('art', 'img'):
     shutil.copytree(SRC / d, OUT / d)
+shutil.copy(Path(__file__).with_name('libro-banner.webp'), OUT / 'img' / 'libro-banner.webp')
 for f in BANNERS.glob('*.webp'):
     shutil.copy(f, OUT / 'img' / f.name)
 for f in ('btn-menu-56.svg', 'btn-close-56.svg'):
@@ -336,7 +346,7 @@ write('/relatos/', page('/relatos/', 'relatos', 'Los relatos',
 # Stories
 for i, s in enumerate(S):
     p, n, img = (S[i - 1] if i else None), (S[i + 1] if i + 1 < len(S) else None), pic(s)
-    body = fix_links(s['html'])
+    body = OLD_BOOK_RE.sub('', fix_links(s['html'])) + BOOK_BANNER
     pager = ''
     if p: pager += '<a href="/relatos/%s/" title="%s"><small>← Capítulo %s</small><b>%s</b></a>' % (esc(p['slug']), esc(p['t']), p['n'], esc(p['t']))
     if n: pager += '<a class="nx" href="/relatos/%s/" title="%s"><small>Capítulo %s →</small><b>%s</b></a>' % (esc(n['slug']), esc(n['t']), n['n'], esc(n['t']))
