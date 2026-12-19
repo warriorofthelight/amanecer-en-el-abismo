@@ -16,6 +16,9 @@ SITE = 'Amanecer en el Abismo'
 # Book links (Ricardo, Dec 17): every link points to /libro on our own domain, which _redirects sends to
 # Amazon with a 302, so the target can be changed in one place (replaces bit.ly).
 AMAZON = 'https://www.amazon.es/dp/B08S47MXLJ'
+# Podcast platforms in the menu (Ricardo, Dec 19)
+SPOTIFY = 'https://open.spotify.com/show/1HVgmr5owiamhLKlenZf9r'
+IVOOX_SHOW = 'https://www.ivoox.com/podcast-amanecer-abismo_sq_f1742065_1.html'
 BOOK = '/libro'
 FEED_OLD = 'http://feeds.feedburner.com/AmanecerEnElAbismo'
 HERO = 'Una historia de resiliencia narrada en primera persona desde prisión.'
@@ -43,7 +46,7 @@ CSS += ('\n.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 
         '#ckb p{margin:0;max-width:640px}#ckb a{color:inherit;text-decoration:underline}#ckb .ckbtns{display:flex;gap:12px}#ckb .ckopts{display:flex;flex-direction:column;gap:8px;width:100%;max-width:640px}#ckb .ckopts[hidden]{display:none}#ckb label{display:flex;gap:10px;align-items:center;font:15px/1.4 var(--sans)}#ckb input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#000}'
         '#ckb button{min-width:120px;padding:10px 18px;font:500 15px/1 var(--sans);background:#fff;color:#000;border:2px solid #000;border-radius:0;cursor:pointer}#ckb button:hover{background:#000;color:#fff}'
         '@media (max-width:760px){#ckb{justify-content:flex-start;padding-bottom:76px}#ckb .ckbtns{width:100%}#ckb button{flex:1;min-width:0;padding:10px 6px}}'
-        '.pod iframe{display:block;width:100%;height:200px;border:0}.pod-yt iframe{height:auto;aspect-ratio:16/9}.cktab{width:100%;border-collapse:collapse;font:13px/1.4 var(--sans);margin:16px 0;display:block;overflow-x:auto}.cktab th,.cktab td{text-align:left;vertical-align:top;border-bottom:1px solid #e2e2e2;padding:8px 10px 8px 0}'
+        '.pod iframe{display:block;width:100%;height:200px;border:0}.pod-yt iframe{height:auto;aspect-ratio:16/9}.menu .pd{display:block;font:24px/1.3 var(--serif);color:#8f8f8f;min-height:31px}.menu .pods{max-height:none;overflow:visible;margin:2px 0 4px}.menu .pods a:hover{color:#fff}.cmts{margin-top:40px;padding-top:24px;border-top:1px solid #e2e2e2;font-family:var(--sans)}.cmts h2{font:500 20px/1.3 var(--sans);margin:0 0 16px}.cmts ol{list-style:none;margin:0;padding:0}.cmt{padding:16px 0;border-bottom:1px solid #eee}.cmt:last-child{border-bottom:0}.cmt-m{margin:0 0 6px;font-size:14px}.cmt-m b{font-weight:600}.cmt-m time{color:var(--mute);margin-left:8px;font-size:13px}.cmt-t p{margin:0 0 8px;font-size:15px;line-height:1.55}.cmt-r{margin:8px 0 0 16px!important;padding-left:16px!important;border-left:2px solid #e2e2e2}.cmt-r .cmt{padding:8px 0;border:0}.cmt-x{font-size:13px;color:var(--mute);margin:16px 0 0}.cktab{width:100%;border-collapse:collapse;font:13px/1.4 var(--sans);margin:16px 0;display:block;overflow-x:auto}.cktab th,.cktab td{text-align:left;vertical-align:top;border-bottom:1px solid #e2e2e2;padding:8px 10px 8px 0}'
         '\n.legal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}.legal dt{font-weight:500;color:#000}.legal dd{margin:0}'
         # Mobile (Dec 17, Ricardo, v3): round MENU (red, black letters) / CERRAR (white, black letters) button, wording from Figma 26:299 / 26:303, fixed top right 20px
         # from the edges on every page; menu opens full width; subpages drop the cover card;
@@ -52,7 +55,7 @@ CSS += ('\n.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 
         '#fab{top:18px;right:18px;left:auto;width:56px;height:56px;overflow:visible;padding:0;border-radius:0;background:none;z-index:30}'
         '#fab img{display:block;width:60px;height:60px;margin:-2px;max-width:none}#fab .mc,#fab[aria-expanded=true] .mo{display:none}#fab[aria-expanded=true] .mc{display:block}'
         '#nav.open,#nav.open::before,#nav.open .stage,#nav.open .cliff{width:100vw}'
-        '.wrap{margin-left:24px;width:calc(100% - 48px)}.hero{padding-left:20px;padding-right:20px}'
+        '.menu .pd{font-size:28px;min-height:44px;display:flex;align-items:center}.wrap{margin-left:24px;width:calc(100% - 48px)}.hero{padding-left:20px;padding-right:20px}'
         '.col{width:100%}.art{padding:0 20px 24px}.art .pic{width:calc(100% + 40px);margin:0 -20px 20px}.art:not(:has(.pic)){padding-top:20px}'
         'body:not([data-page=inicio]) #nav:not(.open){visibility:hidden}body:not([data-page=inicio]) .hero{padding-top:88px}'
         '.card .pic{width:100%;margin:0}'
@@ -110,6 +113,42 @@ def fix_links(h):
     return re.sub(r'src="(img|art)/', r'src="/\1/', h)
 
 
+# Old Squarespace comments, baked in as static read-only HTML (Ricardo, Dec 19: no third-party comment service).
+# comments.json is extracted from the Squarespace WordPress export and holds only name, date, text and reply parent:
+# never emails or IPs. 167 comments on 59 stories.
+COMMENTS = json.load(open(Path(__file__).with_name('comments.json'), encoding='utf-8'))
+
+
+def comment_text(h):
+    h = re.sub(r'(?i)<br\s*/?>', '\n', h)
+    h = re.sub(r'(?i)</(p|h\d)>', '\n\n', h)
+    t = html.unescape(re.sub(r'<[^>]+>', '', h))
+    paras = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'\n\s*\n', t)]
+    return ''.join('<p>%s</p>' % esc(x).replace('\n', '<br>') for x in paras if x)
+
+
+def comments_html(slug):
+    cs = COMMENTS.get(slug) or []
+    if not cs:
+        return ''
+    kids = {}
+    for c in cs:
+        kids.setdefault(c['parent'], []).append(c)
+    ids = {c['id'] for c in cs}
+
+    def one(c):
+        y, m, d = c['date'][:10].split('-')
+        sub = ''.join(one(k) for k in kids.get(c['id'], []))
+        return ('<li class="cmt"><p class="cmt-m"><b>%s</b> <time datetime="%s">%s</time></p><div class="cmt-t">%s</div>%s</li>'
+                % (esc(c['name']), c['date'][:10], human({'y': y, 'm': m, 'd': d}), comment_text(c['text']),
+                   '<ol class="cmt-r">%s</ol>' % sub if sub else ''))
+    top = [c for c in cs if c['parent'] == '0' or c['parent'] not in ids]
+    n = len(cs)
+    return ('<section class="cmts" aria-labelledby="cmts-h"><h2 id="cmts-h">%d comentario%s</h2><ol>%s</ol>'
+            '<p class="cmt-x">Comentarios publicados en la versión anterior del blog. Los comentarios están cerrados.</p></section>'
+            % (n, '' if n == 1 else 's', ''.join(one(c) for c in top)))
+
+
 def text_of(h, n=155):
     t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
     if len(t) <= n:
@@ -144,6 +183,7 @@ def menu(cur):
     sub = ''.join('<li><a href="/relatos/%s/"%s><small>%s</small>%s</a></li>' % (esc(s['slug']), a('relato-' + s['slug']), s['n'], esc(s['t'])) for s in S)
     return f'''<li><a href="/"{a('inicio')}>Inicio</a></li>
  <li><a href="{BOOK}">El libro <span class="ext" aria-label="(abre Amazon)">↗</span></a></li>
+ <li><span class="pd" id="pdh">Podcast</span><ul class="sub open pods" aria-labelledby="pdh"><li><a href="{SPOTIFY}" rel="noopener">Spotify <span class="ext" aria-label="(abre Spotify)">↗</span></a></li><li><a href="{IVOOX_SHOW}" rel="noopener">iVoox <span class="ext" aria-label="(abre iVoox)">↗</span></a></li></ul></li>
  <li><button id="relb" aria-expanded="{'true' if rel_open else 'false'}" aria-controls="sub"{' aria-current="page"' if rel_open else ''}>Los relatos <span class="chev" aria-hidden="true">⌄</span></button>
   <ul class="sub{' open' if rel_open else ''}" id="sub"><li><a class="all" href="/relatos/"{a('relatos')}>Ver los {len(S)} relatos →</a></li>{sub}</ul></li>
  <li><a href="/autor/"{a('bio')}>Bio</a></li>
@@ -298,13 +338,14 @@ for i, s in enumerate(S):
     pager = ''
     if p: pager += '<a href="/relatos/%s/" title="%s"><small>← Capítulo %s</small><b>%s</b></a>' % (esc(p['slug']), esc(p['t']), p['n'], esc(p['t']))
     if n: pager += '<a class="nx" href="/relatos/%s/" title="%s"><small>Capítulo %s →</small><b>%s</b></a>' % (esc(n['slug']), esc(n['t']), n['n'], esc(n['t']))
-    view = '<article class="art">%s<div class="body">%s</div></article><nav class="pager" aria-label="Capítulos">%s</nav>' % (
-        '<div class="pic"><img src="%s" alt=""></div>' % esc(img) if img else '', body, pager)
+    view = '<article class="art">%s<div class="body">%s</div>%s</article><nav class="pager" aria-label="Capítulos">%s</nav>' % (
+        '<div class="pic"><img src="%s" alt=""></div>' % esc(img) if img else '', body, comments_html(s['slug']), pager)
     path = '/relatos/%s/' % s['slug']
     ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': s['t'], 'datePublished': iso(s),
           'author': PERSON, 'inLanguage': 'es', 'mainEntityOfPage': ORIGIN + path,
           'isPartOf': {'@type': 'Blog', 'name': SITE, 'url': ORIGIN + '/relatos/'}}
     if img: ld['image'] = ORIGIN + img
+    if COMMENTS.get(s['slug']): ld['commentCount'] = len(COMMENTS[s['slug']])
     write(path, page(path, 'relato-' + s['slug'], s['t'], text_of(s['html']), s['t'], 'Capítulo %s · %s' % (s['n'], human(s)),
                      view, og_img=img, jsonld=ld, og_type='article'))
 
@@ -343,6 +384,7 @@ PRIV = f'''<article class="art body">
 <p><b>Formulario de contacto.</b> Nombre, apellidos, email y el mensaje que envías, con el único fin de responder a tu consulta. Base legal: tu consentimiento al enviar el formulario (art. 6.1.a del RGPD). Conservamos estos datos solo el tiempo necesario para responderte y atender la conversación que se derive, y después los borramos.</p>
 <p><b>Analítica.</b> Si lo aceptas en el aviso de cookies, Google Analytics recoge datos estadísticos de uso, de forma anonimizada: Google Analytics 4 no registra ni almacena direcciones IP, y tenemos desactivadas las señales de Google y la personalización de anuncios. Base legal: tu consentimiento (art. 6.1.a del RGPD). Ver la sección de cookies.</p>
 <p><b>Compra del libro.</b> El libro se compra directamente en Amazon. Esta web no recoge ningún dato de compra ni de pago; ese tratamiento lo hace Amazon conforme a su propia política de privacidad.</p>
+<p><b>Comentarios antiguos.</b> Bajo algunos relatos se conservan los comentarios que sus autores publicaron en la versión anterior del blog, con el nombre que indicaron, la fecha y el texto. No se publican emails ni direcciones IP. Los comentarios están cerrados. Base legal: nuestro interés legítimo en conservar la conversación pública del blog (art. 6.1.f del RGPD). Si escribiste un comentario y quieres que se retire o se corrija, escribe a <a href=\"mailto:{CONTACT_EMAIL}\">{CONTACT_EMAIL}</a> y lo haremos.</p>
 <p>No enviamos newsletter, no tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.</p>
 <h2>3. A quién se comunican</h2>
 <p>No vendemos ni cedemos tus datos. Los tratan, por nuestra cuenta, los proveedores necesarios para que la web funcione:</p>

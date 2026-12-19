@@ -51,7 +51,17 @@ Solo son de caché, y es opcional replicarlas:
 - Todo está en el `<script>` final de cada página, generado desde `SCRIPT` en `build-static.py`. **No añadas el snippet estándar de GA en el `<head>`**: se saltaría el consentimiento.
 - Las tipografías (Inter, Instrument Serif) están alojadas en `/fonts/`. No hay ninguna petición a terceros sin consentimiento.
 
-### 5. Aviso legal y privacidad
+### 5. Comentarios antiguos
+
+Los 167 comentarios de la web de Squarespace (59 relatos, 4 de ellos respuestas) están incrustados como HTML estático de solo lectura al final de cada relato: nombre, fecha y texto. No hay servicio de comentarios de terceros y no se aceptan comentarios nuevos.
+- Fuente: `src/tools/comments.json`, extraído de la exportación WordPress de Squarespace. Solo contiene nombre, fecha, texto y la respuesta a la que pertenece. **Nunca emails ni IPs.** La exportación original no está en el repositorio porque contiene datos personales.
+- Para retirar o corregir un comentario (la política de privacidad ofrece esa opción), edita `comments.json` y regenera la web.
+
+### 6. Menú: podcast
+
+En el menú, "Podcast" agrupa enlaces externos a Spotify y a iVoox (constantes `SPOTIFY` e `IVOOX_SHOW` en `build-static.py`). Son enlaces normales: no cargan nada de terceros.
+
+### 7. Aviso legal y privacidad
 
 En `/privacidad/`, enlazado en el menú como "Aviso legal". Titular: Isaac Vidal Sánchez, blog personal sin actividad comercial, contacto isaac@amanecerenelabismo.com. Por decisión del cliente no aparecen NIF ni dirección.
 
@@ -64,5 +74,5 @@ python3 src/tools/build-static.py src/prototype site
 ```
 
 - `src/prototype/content.json`: los 71 relatos y las páginas, exportados de Squarespace. `index.html` es el prototipo de diseño, del que se toma el CSS.
-- `src/tools/`: el generador, `redirect-map.csv`, las fuentes, los banners del libro y los botones del menú móvil (Figma).
+- `src/tools/`: el generador, `redirect-map.csv`, `comments.json`, las fuentes, los banners del libro y los botones del menú móvil (Figma).
 - En `build-static.py` se cambian el enlace de Amazon (`AMAZON`), el email (`CONTACT_EMAIL`) y el ID de GA (`GA`, dentro de `SCRIPT`).
