@@ -1,16 +1,5 @@
-# Amanecer en el abismo: prototipo de rediseño
+# Amanecer en el Abismo: vista previa
 
-Prototipo navegable del rediseño de amanecerenelabismo.com, basado en los diseños de Figma (escritorio y móvil).
+Esta rama (`main`) es solo la **vista previa en GitHub Pages**, con `noindex` y sin Google Analytics. El formulario de contacto no envía aquí, y "El libro" enlaza directamente a Amazon.
 
-- `index.html`: la página (navegación por `#hash`, sin dependencias de build).
-- `content.json`: los 71 relatos, la bio y la sentencia, generados desde la exportación del sitio actual con `tools/build-content.py`.
-- `art/`: ilustraciones y elementos del diseño de Figma.
-- `img/`: imágenes de los relatos.
-
-Para verlo en local hace falta un servidor (por el `fetch` de `content.json`):
-
-```
-python3 -m http.server
-```
-
-El formulario de contacto es de muestra y no envía mensajes.
+La web de producción y sus instrucciones de publicación están en la rama [`static-site`](../../tree/static-site). El prototipo anterior está en el historial de esta rama y en `static-site/src/prototype`.
