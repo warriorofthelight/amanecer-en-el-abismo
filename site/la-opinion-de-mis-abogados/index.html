@@ -210,7 +210,7 @@ function fitSub(){const st=nav.querySelector('.stage');if(mobile()){subl.style.m
 fitSub();if(c&&!mobile())subl.scrollTop=c.offsetTop-subl.clientHeight/2;addEventListener('resize',fitSub);$('relb').addEventListener('click',()=>requestAnimationFrame(fitSub));
 function fitBand(){const b=$('band'),hb=document.querySelector('.hero').getBoundingClientRect().bottom+scrollY;
  b.style.height=(mobile()?(home?494:hb+16):Math.max(400,hb))+'px';
- document.querySelector('.col').style.marginTop=(parseFloat(b.style.height)-hb+(mobile()?56:47))+'px'}
+ document.querySelector('.col').style.marginTop=(parseFloat(b.style.height)-hb+(mobile()?24:47))+'px'}
 function setOpen(o,kb){if(!mobile())return;
  nav.classList.toggle('open',o);scrim.classList.toggle('on',o);
  fab.setAttribute('aria-expanded',o);fab.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');book.setAttribute('aria-expanded',o);
